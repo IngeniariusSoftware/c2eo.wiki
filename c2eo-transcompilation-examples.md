@@ -149,39 +149,7 @@
     stdout (sprintf "enum2 another day = %d\n" anotherDay)
 ```
 
-## 7. simplereturnc
-
-```java
-+package c2eo.examples
-
-+alias org.eolang.io.stdout
-+alias org.eolang.txt.sprintf
-
-+alias c2eo.ctypes.c_int32
-
-[args] > simpleReturnC
-
-  [a b] > f
-
-    c_int32 > c
-
-    if. > @
-      seq
-        c.write (a.add b)
-      c
-      error "Unexpected behavior"
-
-  [] > main
-    c_int32 > a
-    c_int32 > result
-
-    seq > @
-      a.write (^.args.get 0).toInt
-      result.write (^.f a a)
-      stdout (sprintf "simpleReturn[%d] = %d \n" a result)
-```
-
-## 8. complexreturn
+## 7. complexreturn
 
 <table>
 <tr>
@@ -297,7 +265,7 @@ int main(int argc, char** argv) {
 </tr>
 </table>
 
-## 9. dowhile
+## 8. dowhile
 
 <table>
 <tr>
@@ -353,7 +321,7 @@ int main(int argc, char** argv) {
 </tr>
 </table>
 
-## 10. enum
+## 9. enum
 
 <table>
 <tr>
@@ -419,7 +387,7 @@ int main(int argc, char** argv) {
 </tr>
 </table>
 
-## 11. factorial
+## 10. factorial
 
 <table>
 <tr>
@@ -485,7 +453,7 @@ int main(int argc, char** argv) {
 </tr>
 </table>
 
-## 12. fibonacci
+## 11. fibonacci
 
 <table>
 <tr>
@@ -560,7 +528,7 @@ int main(int argc, char** argv) {
 </tr>
 </table>
 
-## 13. for
+## 12. for
 
 <table>
 <tr>
@@ -608,7 +576,7 @@ int main(int argc, char** argv) {
 </tr>
 </table>
 
-## 14. if
+## 13. if
 
 <table>
 <tr>
@@ -715,7 +683,7 @@ int main(int argc, char** argv) {
 </tr>
 </table>
 
-## 15. pi
+## 14. pi
 
 <table>
 <tr>
@@ -795,6 +763,64 @@ int main(int argc, char** argv) {
 &nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "pi[%d] = " n)
 &nbsp;&nbsp;&nbsp;&nbsp;pi
 &nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "%f\n" result)
+<code></pre></td>
+
+</tr>
+</table>
+
+## 15. simplereturn
+
+<table>
+<tr>
+<th>C</th>
+<th>EO</th>
+</tr>
+
+<tr>
+<td><pre lang="c"><code>
+#include <stdio.h>
+#include <stdlib.h>
+&nbsp;
+int f(int a, int b) {
+&nbsp;&nbsp;int c = a + b;
+&nbsp;&nbsp;return c;
+}
+&nbsp;
+int main(int argc, char** argv) {
+&nbsp;&nbsp;&nbsp;&nbsp;int a = atoi(argv[1]);
+&nbsp;&nbsp;&nbsp;&nbsp;int result = f(a, a);
+&nbsp;&nbsp;&nbsp;&nbsp;printf("simpleReturn[%d] = %d \n", a, result);
+}
+<code></pre></td>
+
+<td><pre lang="java"><code>
++package c2eo.examples
+&nbsp;
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+&nbsp;
++alias c2eo.ctypes.c_int32
+&nbsp;
+[args] > simpleReturnC
+&nbsp;
+&nbsp;&nbsp;[a b] > f
+&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;c_int32 > c
+&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;if. > @
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c.write (a.add b)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error "Unexpected behavior"
+&nbsp;
+&nbsp;&nbsp;[] > main
+&nbsp;&nbsp;&nbsp;&nbsp;c_int32 > a
+&nbsp;&nbsp;&nbsp;&nbsp;c_int32 > result
+&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;seq > @
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.write (^.args.get 0).toInt
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.write (^.f a a)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "simpleReturn[%d] = %d \n" a result)
 <code></pre></td>
 
 </tr>
