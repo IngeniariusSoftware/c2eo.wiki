@@ -1,4 +1,22 @@
-## 1. c_bool
+## 1. c_book
+
+```java
++package c2eo.ctypes
+
++alias org.eolang.txt.sprintf
+
++alias c2eo.ctypes.c_int32
+
+[] > c_book
+
+  c_int32 > price
+
+  memory > title
+
+  "struct" > type
+```
+
+## 2. c_bool
 
 ```java
 +package c2eo.ctypes
@@ -14,7 +32,23 @@
   "bool" > type
 ```
 
-## 2. c_float64
+## 3. c_char
+
+```java
++package c2eo.ctypes
+
++alias org.eolang.txt.sprintf
+
+[] > c_char
+
+  memory > @
+
+  sprintf "%c" $ > toString
+
+  "char" > type
+```
+
+## 4. c_float64
 
 ```java
 +package c2eo.ctypes
@@ -32,7 +66,7 @@
   8 > bytes
 ```
 
-## 3. c_int16
+## 5. c_int16
 
 ```java
 +package c2eo.ctypes
@@ -67,7 +101,7 @@
   -32768 > min
 ```
 
-## 4. c_int32
+## 6. c_int32
 
 ```java
 +package c2eo.ctypes
@@ -102,7 +136,7 @@
   2147483647 > max
 ```
 
-## 5. c_int64
+## 7. c_int64
 
 ```java
 +package c2eo.ctypes
@@ -124,7 +158,7 @@
   9223372036854775807 > max
 ```
 
-## 6. enumc2
+## 8. enumc2
 
 ```java
 +package c2eo.examples
@@ -149,218 +183,203 @@
     stdout (sprintf "enum2 another day = %d\n" anotherDay)
 ```
 
-## 7. complexreturn
+## 9. complexreturn
 
-<table>
-<tr>
-<th>C</th>
-<th>EO</th>
-</tr>
+- C
 
-<tr>
-<td><pre lang="c"><code>
+```c
 #include <stdio.h>
 #include <stdlib.h>
-&nbsp;
-int f(int a) {
-&nbsp;
-&nbsp;&nbsp;if (a == 1)
-&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;a = a + 1;
-&nbsp;&nbsp;}
-&nbsp;
-&nbsp;&nbsp;if (a == 2)
-&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a = a + 2;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 2;
-&nbsp;&nbsp;}
-&nbsp;&nbsp;else if (a == 3)
-&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a = a + 3;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 3;
-&nbsp;&nbsp;}
-&nbsp;
-&nbsp;&nbsp;if (a == 4)
-&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;a = a + 4;
-&nbsp;&nbsp;}
-&nbsp;
-&nbsp;&nbsp;a = a + 5;
-&nbsp;&nbsp;return a;
-}
-&nbsp;
-int main(int argc, char** argv) {
-&nbsp;&nbsp;&nbsp;&nbsp;int a = atoi(argv[1]);
-&nbsp;&nbsp;&nbsp;&nbsp;int result = f(a);
-&nbsp;&nbsp;&nbsp;&nbsp;printf("complexReturn[%d] = %d", a, result);
-}
-<code></pre></td>
 
-<td><pre lang="java"><code>
+int f(int a) {
+
+  if (a == 1)
+  {
+    a = a + 1;
+  }
+
+  if (a == 2)
+  {
+      a = a + 2;
+      return 2;
+  }
+  else if (a == 3)
+  {
+      a = a + 3;
+      return 3;
+  }
+
+  if (a == 4)
+  {
+    a = a + 4;
+  }
+
+  a = a + 5;
+  return a;
+}
+
+int main(int argc, char** argv) {
+    int a = atoi(argv[1]);
+    int result = f(a);
+    printf("complexReturn[%d] = %d", a, result);
+}
+```
+
+- EO
+
+```java
 +package c2eo.examples
-&nbsp;
+
 +alias org.eolang.io.stdout
 +alias org.eolang.txt.sprintf
-&nbsp;
+
 +alias c2eo.ctypes.c_int32
 +alias c2eo.ctypes.c_bool
-&nbsp;
+
 [args] > complexReturnC
-&nbsp;
-&nbsp;&nbsp;[a] > f
-&nbsp;&nbsp;&nbsp;&nbsp;c_int32 > result
-&nbsp;&nbsp;&nbsp;&nbsp;c_bool > isReturn
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;if. > @
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;isReturn.write false
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 1
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.write (a.add 1)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 2
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.write (a.add 2)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;isReturn.write true
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.write 2
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 3
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.write (a.add 3)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;isReturn.write true
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.write 3
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;isReturn
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 4
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.write (a.add 4)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.write (a.add 5)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;isReturn.write true
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.write a
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error "Unexpected behavior"
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error "Unexpected behavior"
-&nbsp;
-&nbsp;&nbsp;[] > main
-&nbsp;&nbsp;&nbsp;&nbsp;c_int32 > a
-&nbsp;&nbsp;&nbsp;&nbsp;c_int32 > result
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;seq > @
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.write (^.args.get 0).toInt
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.write (^.f a)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "complexReturn[%d] = %d\n" a result)
-<code></pre></td>
 
-</tr>
-</table>
+  [a] > f
+    c_int32 > result
+    c_bool > isReturn
 
-## 8. dowhile
+    if. > @
+      seq
+        isReturn.write false
+        if.
+          a.eq 1
+          seq
+            a.write (a.add 1)
+          seq
 
-<table>
-<tr>
-<th>C</th>
-<th>EO</th>
-</tr>
+        if.
+          a.eq 2
+          seq
+            a.write (a.add 2)
+            isReturn.write true
+            result.write 2
+          if.
+            a.eq 3
+            seq
+              a.write (a.add 3)
+              isReturn.write true
+              result.write 3
+            seq
 
-<tr>
-<td><pre lang="c"><code>
+        if.
+          isReturn
+          seq
+          if.
+            seq
+              if.
+                a.eq 4
+                seq
+                  a.write (a.add 4)
+                seq
+            seq
+              a.write (a.add 5)
+              isReturn.write true
+              result.write a
+            error "Unexpected behavior"
+      result
+      error "Unexpected behavior"
+
+  [] > main
+    c_int32 > a
+    c_int32 > result
+
+    seq > @
+      a.write (^.args.get 0).toInt
+      result.write (^.f a)
+      stdout (sprintf "complexReturn[%d] = %d\n" a result)
+```
+
+## 10. dowhile
+
+- C
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
-&nbsp;
-int main(int argc, char** argv) {
-&nbsp;&nbsp;&nbsp;&nbsp;int a = atoi(argv[1]);
-&nbsp;&nbsp;&nbsp;&nbsp;int i = 0;
-&nbsp;&nbsp;&nbsp;&nbsp;do
-&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("do while[%d] ", i);
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i++;
-&nbsp;&nbsp;&nbsp;&nbsp;} while (i < a);
-}
-<code></pre></td>
 
-<td><pre lang="java"><code>
+int main(int argc, char** argv) {
+    int a = atoi(argv[1]);
+    int i = 0;
+    do
+    {
+        printf("do while[%d] ", i);
+        i++;
+    } while (i < a);
+}
+```
+
+- EO
+
+```java
 +package c2eo.examples
-&nbsp;
+
 +alias org.eolang.io.stdout
 +alias org.eolang.txt.sprintf
-&nbsp;
+
 +alias c2eo.ctypes.c_int32
-&nbsp;
+
 [args] > dowhileC
-&nbsp;
-&nbsp;&nbsp;c_int32 > a
-&nbsp;&nbsp;c_int32 > i
-&nbsp;
-&nbsp;&nbsp;[] > cycle_body
-&nbsp;&nbsp;&nbsp;&nbsp;seq > @
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "dowhile[%d] " (^.i))
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^.i.write (^.i.add 1)
-&nbsp;
-&nbsp;&nbsp;seq > main
-&nbsp;&nbsp;&nbsp;&nbsp;a.write (args.get 0).toInt
-&nbsp;&nbsp;&nbsp;&nbsp;i.write 0
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;cycle_body
-&nbsp;&nbsp;&nbsp;&nbsp;while.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.less a
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[x]
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^.cycle_body > @
-<code></pre></td>
 
-</tr>
-</table>
+  c_int32 > a
+  c_int32 > i
 
-## 9. enum
+  [] > cycle_body
+    seq > @
+      stdout (sprintf "dowhile[%d] " (^.i))
+      ^.i.write (^.i.add 1)
 
-<table>
-<tr>
-<th>C</th>
-<th>EO</th>
-</tr>
+  seq > main
+    a.write (args.get 0).toInt
+    i.write 0
 
-<tr>
-<td><pre lang="c"><code>
+    cycle_body
+    while.
+      i.less a
+      [x]
+        ^.cycle_body > @
+```
+
+## 11. enum
+
+- C
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
-&nbsp;
-&nbsp;
-enum week { Mon, Tue, Wed, Thur, Fri, Sat, Sun};
-&nbsp;
-enum week currentDay = Sun;
-&nbsp;
-enum week getSomeDay() {
-&nbsp;&nbsp;&nbsp;&nbsp;return currentDay;
-}
-&nbsp;
-int main(int argc, char** argv) {
-&nbsp;&nbsp;enum week someday, anotherDay;
-&nbsp;&nbsp;someday = Wed;
-&nbsp;&nbsp;printf("enum someday = %d\n", someday);
-&nbsp;&nbsp;anotherDay = getSomeDay();
-&nbsp;&nbsp;printf("enum another day = %d\n", anotherDay);
-&nbsp;&nbsp;return 0;
-}
-<code></pre></td>
 
-<td><pre lang="java"><code>
+
+enum week { Mon, Tue, Wed, Thur, Fri, Sat, Sun};
+
+enum week currentDay = Sun;
+
+enum week getSomeDay() {
+    return currentDay;
+}
+
+int main(int argc, char** argv) {
+  enum week someday, anotherDay;
+  someday = Wed;
+  printf("enum someday = %d\n", someday);
+  anotherDay = getSomeDay();
+  printf("enum another day = %d\n", anotherDay);
+  return 0;
+}
+```
+
+- EO
+
+```java
 +package c2eo.examples
-&nbsp;
+
 +alias org.eolang.io.stdout
 +alias org.eolang.txt.sprintf
-&nbsp;
+
 +alias c2eo.ctypes.c_int32
-&nbsp;
+
 0 > mon
 1 > tue
 2 > wed
@@ -368,579 +387,673 @@ int main(int argc, char** argv) {
 4 > fri
 5 > sat
 6 > sun
-&nbsp;
+
 [args] > enumC1
-&nbsp;
-&nbsp;&nbsp;sun > currentDay
-&nbsp;&nbsp;c_int32 > someday
-&nbsp;&nbsp;c_int32 > anotherDay
-&nbsp;
-&nbsp;&nbsp;currentDay > getSomeDay
-&nbsp;
-&nbsp;&nbsp;seq > main
-&nbsp;&nbsp;&nbsp;&nbsp;someday.write 2
-&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "enum1 someday = %d\n" someday)
-&nbsp;&nbsp;&nbsp;&nbsp;anotherDay.write getSomeDay
-&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "enum1 another day = %d\n" anotherDay)
-<code></pre></td>
 
-</tr>
-</table>
+  sun > currentDay
+  c_int32 > someday
+  c_int32 > anotherDay
 
-## 10. factorial
+  currentDay > getSomeDay
 
-<table>
-<tr>
-<th>C</th>
-<th>EO</th>
-</tr>
+  seq > main
+    someday.write 2
+    stdout (sprintf "enum1 someday = %d\n" someday)
+    anotherDay.write getSomeDay
+    stdout (sprintf "enum1 another day = %d\n" anotherDay)
+```
 
-<tr>
-<td><pre lang="c"><code>
+## 12. factorial
+
+- C
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
-&nbsp;
+
 int n;
 int result = 1;
-&nbsp;
-void factorial() {
-&nbsp;&nbsp;&nbsp;&nbsp;if(n < 2) {
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return;
-&nbsp;&nbsp;&nbsp;&nbsp;} else {
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result = result * n;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = n - 1;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;factorial();
-&nbsp;&nbsp;&nbsp;&nbsp;}
-}
-&nbsp;
-int main(int argc, char** argv) {
-&nbsp;&nbsp;&nbsp;&nbsp;n = atoi(argv[1]);
-&nbsp;&nbsp;&nbsp;&nbsp;printf("%d! = ", n);
-&nbsp;&nbsp;&nbsp;&nbsp;factorial();
-&nbsp;&nbsp;&nbsp;&nbsp;printf("%d\n", result);
-}
-<code></pre></td>
 
-<td><pre lang="java"><code>
+void factorial() {
+    if(n < 2) {
+        return;
+    } else {
+        result = result * n;
+        n = n - 1;
+        factorial();
+    }
+}
+
+int main(int argc, char** argv) {
+    n = atoi(argv[1]);
+    printf("%d! = ", n);
+    factorial();
+    printf("%d\n", result);
+}
+```
+
+- EO
+
+```java
 +package c2eo.examples
-&nbsp;
+
 +alias org.eolang.txt.sprintf
 +alias org.eolang.io.stdout
-&nbsp;
+
 +alias c2eo.ctypes.c_int32
-&nbsp;
+
 [args] > factorialC
-&nbsp;
-&nbsp;&nbsp;c_int32 > n
-&nbsp;&nbsp;c_int32 > result
-&nbsp;
-&nbsp;&nbsp;if. > factorial
-&nbsp;&nbsp;&nbsp;&nbsp;n.less 2
-&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.write (n.mul result)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n.write (n.sub 1)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;factorial
-&nbsp;
-&nbsp;&nbsp;seq > main
-&nbsp;&nbsp;&nbsp;&nbsp;result.write 1
-&nbsp;&nbsp;&nbsp;&nbsp;n.write (args.get 0).toInt
-&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "%d! = " n)
-&nbsp;&nbsp;&nbsp;&nbsp;factorial
-&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "%d\n" result)
-<code></pre></td>
 
-</tr>
-</table>
+  c_int32 > n
+  c_int32 > result
 
-## 11. fibonacci
+  if. > factorial
+    n.less 2
+    seq
+    seq
+      result.write (n.mul result)
+      n.write (n.sub 1)
+      factorial
 
-<table>
-<tr>
-<th>C</th>
-<th>EO</th>
-</tr>
+  seq > main
+    result.write 1
+    n.write (args.get 0).toInt
+    stdout (sprintf "%d! = " n)
+    factorial
+    stdout (sprintf "%d\n" result)
+```
 
-<tr>
-<td><pre lang="c"><code>
+## 13. fibonacci
+
+- C
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
-&nbsp;
+
 int n;
 int result = 1;
 int lastResult = 0;
 int tmp;
-&nbsp;
+
 void fibonacci() {
-&nbsp;&nbsp;&nbsp;&nbsp;if(n < 1) {
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return;
-&nbsp;&nbsp;&nbsp;&nbsp;} else {
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tmp = result;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result = result + lastResult;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lastResult = tmp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = n - 1;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fibonacci();
-&nbsp;&nbsp;&nbsp;&nbsp;}
+    if(n < 1) {
+        return;
+    } else {
+        tmp = result;
+        result = result + lastResult;
+        lastResult = tmp;
+        n = n - 1;
+        fibonacci();
+    }
 }
-&nbsp;
-int main(int argc, char** argv) {
-&nbsp;&nbsp;&nbsp;&nbsp;n = atoi(argv[1]);
-&nbsp;&nbsp;&nbsp;&nbsp;printf("fibonacci[%d] = ", n);
-&nbsp;&nbsp;&nbsp;&nbsp;fibonacci();
-&nbsp;&nbsp;&nbsp;&nbsp;printf("%d\n", lastResult);
-}
-<code></pre></td>
 
-<td><pre lang="java"><code>
+int main(int argc, char** argv) {
+    n = atoi(argv[1]);
+    printf("fibonacci[%d] = ", n);
+    fibonacci();
+    printf("%d\n", lastResult);
+}
+```
+
+- EO
+
+```java
 +package c2eo.examples
-&nbsp;
+
 +alias org.eolang.txt.sprintf
 +alias org.eolang.io.stdout
-&nbsp;
+
 +alias c2eo.ctypes.c_int32
-&nbsp;
+
 [args] > fibonacciC
-&nbsp;
-&nbsp;&nbsp;c_int32 > n
-&nbsp;&nbsp;c_int32 > result
-&nbsp;&nbsp;c_int32 > lastResult
-&nbsp;&nbsp;c_int32 > tmp
-&nbsp;
-&nbsp;&nbsp;if. > fibonacci
-&nbsp;&nbsp;&nbsp;&nbsp;n.less 1
-&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tmp.write result
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.write (result.add lastResult)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lastResult.write tmp
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n.write (n.sub 1)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fibonacci
-&nbsp;
-&nbsp;&nbsp;seq > main
-&nbsp;&nbsp;&nbsp;&nbsp;result.write 1
-&nbsp;&nbsp;&nbsp;&nbsp;lastResult.write 0
-&nbsp;&nbsp;&nbsp;&nbsp;n.write (args.get 0).toInt
-&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "fibonacci[%d] = " n)
-&nbsp;&nbsp;&nbsp;&nbsp;fibonacci
-&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "%d\n" result)
-<code></pre></td>
 
-</tr>
-</table>
+  c_int32 > n
+  c_int32 > result
+  c_int32 > lastResult
+  c_int32 > tmp
 
-## 12. for
+  if. > fibonacci
+    n.less 1
+    seq
+    seq
+      tmp.write result
+      result.write (result.add lastResult)
+      lastResult.write tmp
+      n.write (n.sub 1)
+      fibonacci
 
-<table>
-<tr>
-<th>C</th>
-<th>EO</th>
-</tr>
+  seq > main
+    result.write 1
+    lastResult.write 0
+    n.write (args.get 0).toInt
+    stdout (sprintf "fibonacci[%d] = " n)
+    fibonacci
+    stdout (sprintf "%d\n" result)
+```
 
-<tr>
-<td><pre lang="c"><code>
+## 14. for
+
+- C
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
-&nbsp;
-int main(int argc, char** argv) {
-&nbsp;&nbsp;&nbsp;&nbsp;int a = atoi(argv[1]);
-&nbsp;&nbsp;&nbsp;&nbsp;for(int i = 0; i < a; i++) {
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("for[%d] ", i);
-&nbsp;&nbsp;&nbsp;}
-}
-<code></pre></td>
 
-<td><pre lang="java"><code>
+int main(int argc, char** argv) {
+    int a = atoi(argv[1]);
+    for(int i = 0; i < a; i++) {
+      printf("for[%d] ", i);
+   }
+}
+```
+
+- EO
+
+```java
 +package c2eo.examples
-&nbsp;
+
 +alias org.eolang.io.stdout
 +alias org.eolang.txt.sprintf
-&nbsp;
+
 +alias c2eo.ctypes.c_int32
-&nbsp;
+
 [args] > forC
-&nbsp;
-&nbsp;&nbsp;c_int32 > a
-&nbsp;&nbsp;c_int32 > i
-&nbsp;
-&nbsp;&nbsp;seq > main
-&nbsp;&nbsp;&nbsp;&nbsp;a.write (args.get 0).toInt
-&nbsp;&nbsp;&nbsp;&nbsp;i.write 0
-&nbsp;&nbsp;&nbsp;&nbsp;while.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.less a
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[x]
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq > @
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "for[%d] " (^.i))
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^.i.write (^.i.add 1)
-<code></pre></td>
 
-</tr>
-</table>
+  c_int32 > a
+  c_int32 > i
 
-## 13. if
+  seq > main
+    a.write (args.get 0).toInt
+    i.write 0
+    while.
+      i.less a
+      [x]
+        seq > @
+          stdout (sprintf "for[%d] " (^.i))
+          ^.i.write (^.i.add 1)
+```
 
-<table>
-<tr>
-<th>C</th>
-<th>EO</th>
-</tr>
+## 15. functionpointers
 
-<tr>
-<td><pre lang="c"><code>
+- C
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
-&nbsp;
-int main(int argc, char** argv) {
-&nbsp;&nbsp;&nbsp;&nbsp;int a = atoi(argv[1]);
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;if (a == 5)
-&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("IF work\n");
-&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;if (a == 5)
-&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("IF-else work\n");
-&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;else
-&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("if-ELSE work\n");
-&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;if (a == 5)
-&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("IF-else_if work\n");
-&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;else if(a == 6)
-&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("if-ELSE_IF work\n");
-&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;if (a == 5)
-&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("IF-else_if-else work\n");
-&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;else if (a == 6)
-&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("if-ELSE_IF-else work\n");
-&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;else
-&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("if-else_if_ELSE work\n");
-&nbsp;&nbsp;&nbsp;&nbsp;}
-}
-<code></pre></td>
 
-<td><pre lang="java"><code>
+typedef struct { int price; } Book;
+
+typedef int (*read) (Book* b);
+
+int f(Book* b){
+    printf("price is %d", b->price);
+}
+
+void g(read r, Book* b) {
+    r(b);
+}
+
+int main(int argc, char** argv) {
+    Book b = { 7 };
+    Book* pb = &b;
+    g(f, pb);
+}
+```
+
+- EO
+
+```java
 +package c2eo.examples
-&nbsp;
+
 +alias org.eolang.io.stdout
 +alias org.eolang.txt.sprintf
-&nbsp;
-+alias c2eo.ctypes.c_int32
-&nbsp;
-[args] > ifC
-&nbsp;
-&nbsp;&nbsp;c_int32 > a
-&nbsp;
-&nbsp;&nbsp;seq > main
-&nbsp;&nbsp;&nbsp;&nbsp;a.write (args.get 0).toInt
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 5
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "IF work\n"
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 5
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "IF-else work\n"
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "if-ELSE work\n"
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 5
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "IF-else_if work\n"
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 6
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "if-ELSE_IF work\n"
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 5
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "IF-else_if-else work\n"
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 6
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "if-ELSE_IF-else work\n"
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "if-else_if_ELSE work\n"
-<code></pre></td>
 
-</tr>
-</table>
++alias c2eo.ctypes.c_book
 
-## 14. pi
+[b] > f
+  seq > @
+    stdout (sprintf "price is %d" b.price)
 
-<table>
-<tr>
-<th>C</th>
-<th>EO</th>
-</tr>
+[r b] > g
+  seq > @
+    r b
 
-<tr>
-<td><pre lang="c"><code>
+[args] > functionPointersC
+
+  c_book > b
+
+  seq > main
+    b.price.write 7
+    g f b
+```
+
+## 16. if
+
+- C
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
-&nbsp;
+
+int main(int argc, char** argv) {
+    int a = atoi(argv[1]);
+
+    if (a == 5)
+    {
+      printf("IF work\n");
+    }
+
+    if (a == 5)
+    {
+      printf("IF-else work\n");
+    }
+    else
+    {
+      printf("if-ELSE work\n");
+    }
+
+    if (a == 5)
+    {
+      printf("IF-else_if work\n");
+    }
+    else if(a == 6)
+    {
+      printf("if-ELSE_IF work\n");
+    }
+
+    if (a == 5)
+    {
+      printf("IF-else_if-else work\n");
+    }
+    else if (a == 6)
+    {
+      printf("if-ELSE_IF-else work\n");
+    }
+    else
+    {
+      printf("if-else_if_ELSE work\n");
+    }
+}
+```
+
+- EO
+
+```java
++package c2eo.examples
+
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+
++alias c2eo.ctypes.c_int32
+
+[args] > ifC
+
+  c_int32 > a
+
+  seq > main
+    a.write (args.get 0).toInt
+
+    if.
+      a.eq 5
+      seq
+        stdout "IF work\n"
+      seq
+
+    if.
+      a.eq 5
+      seq
+        stdout "IF-else work\n"
+      seq
+        stdout "if-ELSE work\n"
+
+    if.
+      a.eq 5
+      seq
+        stdout "IF-else_if work\n"
+      if.
+        a.eq 6
+        seq
+          stdout "if-ELSE_IF work\n"
+        seq
+
+    if.
+      a.eq 5
+      seq
+        stdout "IF-else_if-else work\n"
+      if.
+        a.eq 6
+        seq
+          stdout "if-ELSE_IF-else work\n"
+        seq
+          stdout "if-else_if_ELSE work\n"
+```
+
+## 17. pi
+
+- C
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
 int n;
 int i = 0;
 float divider = 1.0;
 float result = 0;
-&nbsp;
-void pi() {
-&nbsp;&nbsp;&nbsp;&nbsp;if(i < n) {
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result = result + (1.0 / ((i % 2 == 0) ? divider : -divider));
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;divider = divider + 2.0;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i = i + 1;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pi();
-&nbsp;&nbsp;&nbsp;&nbsp;} else {
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result = result * 4.0;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return;
-&nbsp;&nbsp;&nbsp;&nbsp;}
-}
-&nbsp;
-int main(int argc, char** argv) {
-&nbsp;&nbsp;&nbsp;&nbsp;n = atoi(argv[1]);
-&nbsp;&nbsp;&nbsp;&nbsp;printf("pi[%d] = ", n);
-&nbsp;&nbsp;&nbsp;&nbsp;pi();
-&nbsp;&nbsp;&nbsp;&nbsp;printf("%f\n", result);
-}
-<code></pre></td>
 
-<td><pre lang="java"><code>
+void pi() {
+    if(i < n) {
+        result = result + (1.0 / ((i % 2 == 0) ? divider : -divider));
+        divider = divider + 2.0;
+        i = i + 1;
+        pi();
+    } else {
+        result = result * 4.0;
+        return;
+    }
+}
+
+int main(int argc, char** argv) {
+    n = atoi(argv[1]);
+    printf("pi[%d] = ", n);
+    pi();
+    printf("%f\n", result);
+}
+```
+
+- EO
+
+```java
 +package c2eo.examples
-&nbsp;
+
 +alias org.eolang.txt.sprintf
 +alias org.eolang.io.stdout
-&nbsp;
+
 +alias c2eo.ctypes.c_int32
 +alias c2eo.ctypes.c_float64
-&nbsp;
+
 [args] > piC
-&nbsp;
-&nbsp;&nbsp;c_int32 > n
-&nbsp;&nbsp;c_int32 > i
-&nbsp;&nbsp;c_float64 > divider
-&nbsp;&nbsp;c_float64 > result
-&nbsp;
-&nbsp;&nbsp;if. > pi
-&nbsp;&nbsp;&nbsp;&nbsp;i.less n
-&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.write
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.add
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.0.div
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(i.mod 2).eq 0
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;divider
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;divider.neg
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;divider.write (divider.add 2.0)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.write (i.add 1)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pi
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.write (result.mul 4.0)
-&nbsp;
-&nbsp;&nbsp;seq > main
-&nbsp;&nbsp;&nbsp;&nbsp;n.write (args.get 0).toInt
-&nbsp;&nbsp;&nbsp;&nbsp;i.write 0
-&nbsp;&nbsp;&nbsp;&nbsp;divider.write 1.0
-&nbsp;&nbsp;&nbsp;&nbsp;result.write 0.0
-&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "pi[%d] = " n)
-&nbsp;&nbsp;&nbsp;&nbsp;pi
-&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "%f\n" result)
-<code></pre></td>
 
-</tr>
-</table>
+  c_int32 > n
+  c_int32 > i
+  c_float64 > divider
+  c_float64 > result
 
-## 15. simplereturn
+  if. > pi
+    i.less n
+    seq
+      result.write
+        result.add
+          1.0.div
+            if.
+              (i.mod 2).eq 0
+              divider
+              divider.neg
 
-<table>
-<tr>
-<th>C</th>
-<th>EO</th>
-</tr>
+      divider.write (divider.add 2.0)
+      i.write (i.add 1)
+      pi
 
-<tr>
-<td><pre lang="c"><code>
+    seq
+      result.write (result.mul 4.0)
+
+  seq > main
+    n.write (args.get 0).toInt
+    i.write 0
+    divider.write 1.0
+    result.write 0.0
+    stdout (sprintf "pi[%d] = " n)
+    pi
+    stdout (sprintf "%f\n" result)
+```
+
+## 18. simplereturn
+
+- C
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
-&nbsp;
+
 int f(int a, int b) {
-&nbsp;&nbsp;int c = a + b;
-&nbsp;&nbsp;return c;
+  int c = a + b;
+  return c;
 }
-&nbsp;
-int main(int argc, char** argv) {
-&nbsp;&nbsp;&nbsp;&nbsp;int a = atoi(argv[1]);
-&nbsp;&nbsp;&nbsp;&nbsp;int result = f(a, a);
-&nbsp;&nbsp;&nbsp;&nbsp;printf("simpleReturn[%d] = %d \n", a, result);
-}
-<code></pre></td>
 
-<td><pre lang="java"><code>
+int main(int argc, char** argv) {
+    int a = atoi(argv[1]);
+    int result = f(a, a);
+    printf("simpleReturn[%d] = %d \n", a, result);
+}
+```
+
+- EO
+
+```java
 +package c2eo.examples
-&nbsp;
+
 +alias org.eolang.io.stdout
 +alias org.eolang.txt.sprintf
-&nbsp;
+
 +alias c2eo.ctypes.c_int32
-&nbsp;
+
 [args] > simpleReturnC
-&nbsp;
-&nbsp;&nbsp;[a b] > f
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;c_int32 > c
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;if. > @
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c.write (a.add b)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error "Unexpected behavior"
-&nbsp;
-&nbsp;&nbsp;[] > main
-&nbsp;&nbsp;&nbsp;&nbsp;c_int32 > a
-&nbsp;&nbsp;&nbsp;&nbsp;c_int32 > result
-&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;seq > @
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.write (^.args.get 0).toInt
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.write (^.f a a)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "simpleReturn[%d] = %d \n" a result)
-<code></pre></td>
 
-</tr>
-</table>
+  [a b] > f
 
-## 16. switch
+    c_int32 > c
 
-<table>
-<tr>
-<th>C</th>
-<th>EO</th>
-</tr>
+    if. > @
+      seq
+        c.write (a.add b)
+      c
+      error "Unexpected behavior"
 
-<tr>
-<td><pre lang="c"><code>
+  [] > main
+    c_int32 > a
+    c_int32 > result
+
+    seq > @
+      a.write (^.args.get 0).toInt
+      result.write (^.f a a)
+      stdout (sprintf "simpleReturn[%d] = %d \n" a result)
+```
+
+## 19. struct
+
+- C
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
-&nbsp;
-int main(int argc, char** argv) {
-&nbsp;&nbsp;&nbsp;&nbsp;a = atoi(argv[1]);
-&nbsp;&nbsp;&nbsp;&nbsp;printf("switch[%d] = ", a);
-&nbsp;&nbsp;&nbsp;&nbsp;switch (a) {
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case 0:
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("0");
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case 1:
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("1");
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case 5:
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("5");
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default:
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("default");
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
-&nbsp;&nbsp;&nbsp;}
-}
-<code></pre></td>
 
-<td><pre lang="java"><code>
+struct Book {
+    int price;
+    char* title;
+}
+
+int main(int argc, char** argv) {
+    struct Book b = {10, "title"};
+    printf("Book.price = %d \n", b.price);
+    printf("Book.title = %s \n", b.title);
+}
+```
+
+- EO
+
+```java
 +package c2eo.examples
-&nbsp;
+
 +alias org.eolang.io.stdout
 +alias org.eolang.txt.sprintf
-&nbsp;
+
++alias c2eo.ctypes.c_book
+
+[args] > structC
+
+  c_book > b
+
+  seq > main
+    b.price.write 10
+    b.title.write "title"
+    stdout (sprintf "Book.price = %d \n" (b.price))
+    stdout (sprintf "Book.title = %s \n" (b.title))
+```
+
+## 20. switch
+
+- C
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char** argv) {
+    a = atoi(argv[1]);
+    printf("switch[%d] = ", a);
+    switch (a) {
+     case 0:
+       printf("0");
+       break;
+     case 1:
+       printf("1");
+       break;
+     case 5:
+       printf("5");
+       break;
+     default:
+       printf("default");
+       break;
+   }
+}
+```
+
+- EO
+
+```java
++package c2eo.examples
+
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+
 +alias c2eo.ctypes.c_int32
-&nbsp;
+
 [args] > switchC
-&nbsp;
-&nbsp;&nbsp;c_int32 > a
-&nbsp;
-&nbsp;&nbsp;seq > main
-&nbsp;&nbsp;&nbsp;&nbsp;a.write (args.get 0).toInt
-&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "switch[%d] = " a)
-&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 0
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "0"
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 1
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "1"
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.eq 5
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "5"
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout "default"
-<code></pre></td>
 
-</tr>
-</table>
+  c_int32 > a
 
-## 17. while
+  seq > main
+    a.write (args.get 0).toInt
+    stdout (sprintf "switch[%d] = " a)
+    if.
+      a.eq 0
+      seq
+        stdout "0"
+      if.
+        a.eq 1
+        seq
+          stdout "1"
+        if.
+          a.eq 5
+          seq
+            stdout "5"
+          seq
+            stdout "default"
+```
 
-<table>
-<tr>
-<th>C</th>
-<th>EO</th>
-</tr>
+## 21. typecasting
 
-<tr>
-<td><pre lang="c"><code>
+- C
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
-&nbsp;
-int main(int argc, char** argv) {
-&nbsp;&nbsp;&nbsp;&nbsp;int a = atoi(argv[1]);
-&nbsp;&nbsp;&nbsp;&nbsp;int i = 0;
-&nbsp;&nbsp;&nbsp;&nbsp;while (i < a)
-&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("while[%d] ", i);
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i++;
-&nbsp;&nbsp;&nbsp;&nbsp;}
-}
-<code></pre></td>
 
-<td><pre lang="java"><code>
+struct Book { int price; char* title; };
+
+void f(void* b) {
+    char* title = ((struct Book*) b)->title;
+    printf("The title: %s", title);
+}
+
+int main() {
+    struct Book b = {10, "some"};
+    f(&b);
+}
+```
+
+- EO
+
+```java
 +package c2eo.examples
-&nbsp;
+
 +alias org.eolang.io.stdout
 +alias org.eolang.txt.sprintf
-&nbsp;
-+alias c2eo.ctypes.c_int32
-&nbsp;
-[args] > whileC
-&nbsp;
-&nbsp;&nbsp;c_int32 > a
-&nbsp;&nbsp;c_int32 > i
-&nbsp;
-&nbsp;&nbsp;seq > main
-&nbsp;&nbsp;&nbsp;&nbsp;a.write (args.get 0).toInt
-&nbsp;&nbsp;&nbsp;&nbsp;i.write 0
-&nbsp;&nbsp;&nbsp;&nbsp;while.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.less a
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[x]
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq > @
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stdout (sprintf "while[%d] " (^.i))
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^.i.write (^.i.add 1)
-<code></pre></td>
 
-</tr>
-</table>
++alias c2eo.ctypes.c_book
+
+[b] > f
+
+  memory > title
+
+  seq > @
+    title.write (b.title)
+    stdout (sprintf "The title: %s" title)
+
+[args] > typeCastingC
+
+  c_book > b
+
+  seq > main
+    c_book.price.write 10
+    c_book.title.write "some"
+    f c_book
+
+```
+
+## 22. while
+
+- C
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char** argv) {
+    int a = atoi(argv[1]);
+    int i = 0;
+    while (i < a)
+    {
+        printf("while[%d] ", i);
+        i++;
+    }
+}
+```
+
+- EO
+
+```java
++package c2eo.examples
+
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+
++alias c2eo.ctypes.c_int32
+
+[args] > whileC
+
+  c_int32 > a
+  c_int32 > i
+
+  seq > main
+    a.write (args.get 0).toInt
+    i.write 0
+    while.
+      i.less a
+      [x]
+        seq > @
+          stdout (sprintf "while[%d] " (^.i))
+          ^.i.write (^.i.add 1)
+```
 
