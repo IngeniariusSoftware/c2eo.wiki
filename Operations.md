@@ -15,7 +15,7 @@ C|c_int|c_float
 -x|.neg|.neg
 (float)| as-float
 (int)||❌
-overflow|✅|❌
+overflow|✅|✅
 abs()|❌|.abs
 pow()|.pow|.pow
 &|❌
