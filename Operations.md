@@ -1,0 +1,26 @@
+C|c_int|c_float
+:-:|:-:|:-:
++|.add|.add
+-|.sub|.sub
+*|.mul|.mul
+/|.div|.div
+=|.write|.write
+%|.mod
+==|eq.|eq.
+!=|neq.|neq.
+<|.less|.less
+<=|.leq|.leq
+\>|.greater|.greater
+\>=|.geq|geq
+-x|.neg|.neg
+(float)| as-float
+(int)||❌
+overflow|✅|✅
+abs()|❌|.abs
+pow()|.pow|.pow
+&|❌
+\||❌
+^|❌
+~|❌
+<<|❌
+\>>|❌
