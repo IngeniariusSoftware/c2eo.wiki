@@ -7,7 +7,7 @@ C|c_int|c_float
 =|.write|.write
 %|.mod
 ==|.eq|.eq
-!=|neq.|neq.
+!=|.neq.|.neq
 <|.less|.less
 <=|.leq|.leq
 \>|.greater|.greater
