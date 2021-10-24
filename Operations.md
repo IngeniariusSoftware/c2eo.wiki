@@ -6,7 +6,7 @@ C|c_int|c_float
 /|.div|.div
 =|.write|.write
 %|.mod
-==|eq.|eq.
+==|.eq|.eq
 !=|neq.|neq.
 <|.less|.less
 <=|.leq|.leq
