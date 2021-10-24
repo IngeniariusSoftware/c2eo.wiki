@@ -11,7 +11,7 @@ C|c_int|c_float
 <|.less|.less
 <=|.leq|.leq
 \>|.greater|.greater
-\>=|.geq|geq
+\>=|.geq|.geq
 -x|.neg|.neg
 (float)| as-float
 (int)||❌
