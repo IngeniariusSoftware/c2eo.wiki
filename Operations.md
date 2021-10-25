@@ -1,4 +1,4 @@
-C|c_int|c_float
+C|c_int(16;32;64)|c_float64
 :-:|:-:|:-:
 +|.add|.add
 -|.sub|.sub
