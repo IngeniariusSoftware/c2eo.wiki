@@ -14,9 +14,9 @@ C|c_int|c_float
 \>=|.geq|.geq
 -x|.neg|.neg
 (float)| as-float
-(int)||❌
+(int)||as-int
 overflow|✅|✅
-abs()|❌|.abs
+abs()|.abs|.abs
 pow()|.pow|.pow
 &|❌
 \||❌
