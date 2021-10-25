@@ -48,6 +48,7 @@
   [x] > add /float          // Sum of $ and x
   [] > neg /float           // Negation of $
   [] > signum /float        // Sign of $ (-1.0, 0.0, or 1.0)
+  [] > as-int /int          // Converts this to int
   [x] > sub                 // Difference between $ and x
     ^.add (x.neg) > @
 
@@ -67,6 +68,7 @@
   [x] > geq /bool           // Tests that $ ≥ x
   [] > neg /int             // Change the sign of the number
   [x] > add /int            // Add to the current one
+  [] > abs                  // Absolute value of $ (i.e., with no sign)
   [x] > sub                 // Subtract from the current one
     ^.add (x.neg) > @
 
