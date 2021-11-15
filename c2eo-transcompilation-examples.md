@@ -23,11 +23,27 @@
 
 +alias org.eolang.txt.sprintf
 
-[] > c_bool
+[initial] > c_bool
 
-  memory > @
+  memory > mem
 
-  sprintf "%b" $ > toString
+  if. > @
+    mem.is-empty
+    if.
+      write initial
+      mem
+      seq
+    mem
+
+  [value] > write
+    if. > @
+      value.eq 0
+      ^.mem.write FALSE
+      ^.mem.write TRUE
+
+  sprintf "%d" as-int > as-string
+
+  $.if 1 0 > as-int
 
   "bool" > type
 ```
@@ -39,11 +55,19 @@
 
 +alias org.eolang.txt.sprintf
 
-[] > c_char
+[initial] > c_char
 
-  memory > @
+  memory > mem
 
-  sprintf "%c" $ > toString
+  if. > @
+    mem.is-empty
+    if.
+      mem.write initial
+      mem
+      seq
+    mem
+
+  mem.write > write
 
   "char" > type
 ```
@@ -55,11 +79,21 @@
 
 +alias org.eolang.txt.sprintf
 
-[] > c_float64
+[initial] > c_float64
 
-  memory > @
+  memory > mem
 
-  sprintf "%f" $ > toString
+  if. > @
+    mem.is-empty
+    if.
+      mem.write initial
+      mem
+      seq
+    mem
+
+  mem.write > write
+
+  sprintf "%e" $ > as-string
 
   "float64" > type
 
@@ -73,9 +107,18 @@
 
 +alias org.eolang.txt.sprintf
 
-[] > c_int16
+[initial] > c_int16
 
-  memory > @
+  memory > mem
+
+  if. > @
+    mem.is-empty
+    if.
+      write initial
+      mem
+      seq
+    mem
+
 
   [value] > write
     -32768 > min
@@ -84,13 +127,13 @@
 
     if. > @
       value.greater max
-      ^.@.write (((value.add min).mod range).add min)
+      ^.mem.write (((value.add min).mod range).add min)
       if.
         value.less min
-        ^.@.write (((value.add 32769).mod range).add max)
-        ^.@.write value
+        ^.mem.write (((value.add 32769).mod range).add max)
+        ^.mem.write value
 
-  sprintf "%d" $ > toString
+  sprintf "%d" $ > as-string
 
   "int16" > type
 
@@ -108,9 +151,17 @@
 
 +alias org.eolang.txt.sprintf
 
-[] > c_int32
+[initial] > c_int32
 
-  memory > @
+  memory > mem
+
+  if. > @
+    mem.is-empty
+    if.
+      write initial
+      mem
+      seq
+    mem
 
   [value] > write
     -2147483648 > min
@@ -119,13 +170,13 @@
 
     if. > @
       value.greater max
-      ^.@.write (((value.add min).mod range).add min)
+      ^.mem.write (((value.add min).mod range).add min)
       if.
         value.less min
-        ^.@.write (((value.add 2147483649).mod range).add max)
-        ^.@.write value
+        ^.mem.write (((value.add 2147483649).mod range).add max)
+        ^.mem.write value
 
-  sprintf "%d" $ > toString
+  sprintf "%d" $ > as-string
 
   "int32" > type
 
@@ -143,11 +194,21 @@
 
 +alias org.eolang.txt.sprintf
 
-[] > c_int64
+[initial] > c_int64
 
-  memory > @
+  memory > mem
 
-  sprintf "%d" $ > toString
+  if. > @
+    mem.is-empty
+    if.
+      mem.write initial
+      mem
+      seq
+    mem
+
+  mem.write > write
+
+  sprintf "%d" $ > as-string
 
   "int64" > type
 
@@ -158,7 +219,197 @@
   9223372036854775807 > max
 ```
 
-## 8. enumc2
+## 8. c_uint16
+
+```java
++package c2eo.ctypes
+
++alias org.eolang.txt.sprintf
+
+[initial] > c_uint16
+
+  memory > mem
+
+  if. > @
+    mem.is-empty
+    if.
+      write initial
+      mem
+      seq
+    mem
+
+  [value] > write
+    0 > min
+    65535 > max
+    65536 > range
+
+    if. > @
+      value.greater max
+      ^.mem.write (value.mod range)
+      if.
+        value.less min
+        ^.mem.write (range.add (value.mod range))
+        ^.mem.write value
+
+  sprintf "%d" $ > as-string
+
+  "uint16" > type
+
+  2 > bytes
+
+  0 > min
+
+  65535 > max
+```
+
+## 9. c_uint32
+
+```java
++package c2eo.ctypes
+
++alias org.eolang.txt.sprintf
+
+[initial] > c_uint32
+
+  memory > mem
+
+  if. > @
+    mem.is-empty
+    if.
+      write initial
+      mem
+      seq
+    mem
+
+  [value] > write
+    0 > min
+    4294967295 > max
+    4294967296 > range
+
+    if. > @
+      value.greater max
+      ^.mem.write (value.mod range)
+      if.
+        value.less min
+        ^.mem.write (range.add (value.mod range))
+        ^.mem.write value
+
+  sprintf "%d" $ > as-string
+
+  "uint32" > type
+
+  4 > bytes
+
+  0 > min
+
+  4294967295 > max
+```
+
+## 10. Сonstants
+
+### Int
+
+```c
+const int constantName = 10;
+```
+
+```java
+10 > constantName
+```
+
+### Float
+
+```c
+const float constantName = 3.14;
+```
+
+```java
+3.14 > constantName
+```
+
+### Boolean
+
+```c
+const _Bool constantName = 1;
+```
+
+```java
+TRUE > constantName
+```
+
+### Char
+
+```c
+const char constantName = 'a';
+```
+
+```java
+"a" > constantName
+```
+
+## 11. globalc
+
+```java
++package c2eo.examples
+
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+
++alias c2eo.ctypes.c_bool
++alias c2eo.ctypes.c_char
++alias c2eo.ctypes.c_float64
++alias c2eo.ctypes.c_int16
++alias c2eo.ctypes.c_int32
++alias c2eo.ctypes.c_int64
+
+[] > globalC
+
+  seq > @
+    non_initialized
+    stdout "\n"
+    initialized
+
+  c_bool > b_1
+  c_char > c_1
+  c_float64 > f64_1
+  c_int16 > i16_1
+  c_int32 > i32_1
+  c_int64 > i64_1
+
+  seq > non_initialized
+
+    b_1.write FALSE
+    c_1.write 'a'
+    f64_1.write 3.1415
+    i16_1.write 127
+    i32_1.write 255
+    i64_1.write 511
+
+    stdout (sprintf "b_1 = %b\n" b_1)
+    stdout (sprintf "c_1 = %c\n" c_1)
+    stdout (sprintf "f64_1 = %f\n" f64_1)
+    stdout (sprintf "i16_1 = %d\n" i16_1)
+    stdout (sprintf "i32_1 = %d\n" i32_1)
+    stdout (sprintf "i64_1 = %d\n" i64_1)
+
+
+  c_bool TRUE > b_2
+  c_char 'b' > c_2
+  c_float64 3.1415 > f64_2
+  c_int16 128 > i16_2
+  c_int32 256 > i32_2
+  c_int64 512 > i64_2
+
+  seq > initialized
+    stdout (sprintf "b_2 = %b\n" b_2)
+    stdout (sprintf "c_2 = %c\n" c_2)
+    stdout (sprintf "f64_2 = %f\n" f64_2)
+    stdout (sprintf "i16_2 = %d\n" i16_2)
+    stdout (sprintf "i32_2 = %d\n" i32_2)
+    stdout (sprintf "i64_2 = %d\n" i64_2)
+```
+
+## 12. operationsc
 
 ```java
 +package c2eo.examples
@@ -168,22 +419,196 @@
 
 +alias c2eo.ctypes.c_int32
 
-[args] > enumC2
+[] > operationsC
 
-  6 > currentDay
-  c_int32 > someday
-  c_int32 > anotherDay
+  c_int32 11 > a
+  c_int32 5 > b
+  c_int32 > c
 
-  currentDay > getSomeDay
+  seq > @
 
-  seq > main
-    someday.write 2
-    stdout (sprintf "enum2 someday = %d\n" someday)
-    anotherDay.write getSomeDay
-    stdout (sprintf "enum2 another day = %d\n" anotherDay)
+    stdout (sprintf "a = %d\n" a)
+    stdout (sprintf "b = %d\n" b)
+
+    c.write (a.add b)
+    stdout (sprintf "c = a + b  ->  c = %d + %d  ->  c = %d\n" a b c)
+    c.write (a.sub b)
+    stdout (sprintf "c = a - b  ->  c = %d - %d  ->  c = %d\n" a b c)
+    c.write (a.mul b)
+    stdout (sprintf "c = a * b  ->  c = %d * %d  ->  c = %d\n" a b c)
+    c.write (a.div b)
+    stdout (sprintf "c = a / b  ->  c = %d / %d  ->  c = %d\n" a b c)
+    c.write (a.mod b)
+    stdout (sprintf "c = a mod b  ->  c = %d mod %d  ->  c = %d\n" a b c)
 ```
 
-## 9. complexreturn
+## 13. overflowc
+
+```java
++package c2eo.examples
+
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+
++alias c2eo.ctypes.c_int16
++alias c2eo.ctypes.c_int32
++alias c2eo.ctypes.c_int64
+
+[] > overflowC
+
+  seq > @
+    non_initialized
+    stdout "\n"
+    initialized
+
+  c_int16 > i16_1
+  c_int32 > i32_1
+  c_int64 > i64_1
+
+  seq > non_initialized
+
+    i16_1.write 65000
+    i32_1.write 9223372036324
+    i64_1.write 9223372036854775807
+
+    stdout (sprintf "int16 = %d  ->  int16 = %d\n" 65000 i16_1)
+    stdout (sprintf "int32 = %d  ->  int32 = %d\n" 9223372036324 i32_1)
+    stdout (sprintf "int64 = %d  ->  int64 = %d\n" 9223372036854775807 i64_1)
+
+    i16_1.write -65000
+    i32_1.write -9223372036324
+    i64_1.write -9223372036854775808
+
+    stdout (sprintf "int16 = %d  ->  int16 = %d\n" -65000 i16_1)
+    stdout (sprintf "int32 = %d  ->  int32 = %d\n" -9223372036324 i32_1)
+    stdout (sprintf "int64 = %d  ->  int64 = %d\n" -9223372036854775808 i64_1)
+
+
+  c_int16 65000 > i16_2
+  c_int32 9223372036324 > i32_2
+  c_int64 9223372036854775807 > i64_2
+
+  c_int16 -65000 > i16_3
+  c_int32 -9223372036324 > i32_3
+  c_int64 -9223372036854775808 > i64_3
+
+  seq > initialized
+
+    stdout (sprintf "int16 %d  ->  int16 = %d\n" 65000 i16_2)
+    stdout (sprintf "int32 %d  ->  int32 = %d\n" 9223372036324 i32_2)
+    stdout (sprintf "int64 %d  ->  int64 = %d\n" 9223372036854775807 i64_2)
+
+    stdout (sprintf "int16 %d  ->  int16 = %d\n" -65000 i16_3)
+    stdout (sprintf "int32 %d  ->  int32 = %d\n" -9223372036324 i32_3)
+    stdout (sprintf "int64 %d  ->  int64 = %d\n" -9223372036854775808 i64_3)
+```
+
+## 14. break
+
+- C
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int breakOrReturn(int a)
+{
+    while (1)
+    {
+        if ((a % 5) == 0)
+        {
+            break;
+        }
+
+        if ((a % 3) == 0)
+        {
+            return 1;
+        }
+
+        a++;
+    }
+
+    printf("We broke out of the loop\n");
+    return 0;
+}
+
+
+int main(int argc, char** argv) {
+    int a = atoi(argv[1]);
+    int result = breakOrReturn(a);
+    printf("breakOrReturn = %d", result);
+}
+```
+
+- EO
+
+```java
++package c2eo.examples
+
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+
++alias c2eo.ctypes.c_int32
++alias c2eo.ctypes.c_bool
+
+[args] > breakC
+
+  [a] > breakOrReturn
+
+    c_int32 > a1
+    c_int32 > result
+    c_bool > isBreak
+    c_bool > isReturn
+
+    if. > @
+      seq
+        a1.write a
+        isBreak.write FALSE
+        isReturn.write FALSE
+        while.
+          TRUE.and (isBreak.not) (isReturn.not)
+          [i]
+            seq > @
+              if.
+                (^.a1.mod 5).eq 0
+                seq
+                  ^.isBreak.write TRUE
+                seq
+              if.
+                (^.a1.mod 3).eq 0
+                seq
+                  ^.isReturn.write TRUE
+                  ^.result.write 1
+                seq
+              if.
+                ^.isReturn
+                seq
+                  ^.a1.write (^.a1.add 1)
+                seq
+        if.
+          isReturn
+          seq
+          if.
+            seq
+              stdout "We broke out of the loop\n"
+            result.write 0
+            seq
+
+      result
+      seq
+
+  [] > main
+
+    c_int32 > a
+    c_int32 > result
+
+    seq > @
+      a.write (^.args.get 0).as-int
+      result.write (^.breakOrReturn a)
+      stdout (sprintf "breakOrReturn = %d" result)
+```
+
+## 15. complexreturn
 
 - C
 
@@ -244,7 +669,7 @@ int main(int argc, char** argv) {
 
     if. > @
       seq
-        isReturn.write false
+        isReturn.write FALSE
         if.
           a.eq 1
           seq
@@ -255,13 +680,13 @@ int main(int argc, char** argv) {
           a.eq 2
           seq
             a.write (a.add 2)
-            isReturn.write true
+            isReturn.write TRUE
             result.write 2
           if.
             a.eq 3
             seq
               a.write (a.add 3)
-              isReturn.write true
+              isReturn.write TRUE
               result.write 3
             seq
 
@@ -277,23 +702,103 @@ int main(int argc, char** argv) {
                 seq
             seq
               a.write (a.add 5)
-              isReturn.write true
+              isReturn.write TRUE
               result.write a
-            error "Unexpected behavior"
+            seq
       result
-      error "Unexpected behavior"
+      seq
 
   [] > main
     c_int32 > a
     c_int32 > result
 
     seq > @
-      a.write (^.args.get 0).toInt
+      a.write (^.args.get 0).as-int
       result.write (^.f a)
       stdout (sprintf "complexReturn[%d] = %d\n" a result)
 ```
 
-## 10. dowhile
+## 16. continue
+
+- C
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int collatzProblem(int number)
+{
+    while (number > 1)
+    {
+        if ((number % 2) == 0 )
+        {
+            number = number / 2;
+            continue;
+        }
+
+        number = (number * 3) + 1;
+    }
+
+    return number;
+}
+
+
+int main(int argc, char** argv) {
+    int a = atoi(argv[1]);
+    int result = collatzProblem(a);
+    printf("collatzProblem(%d) = %d", a, result);
+}
+```
+
+- EO
+
+```java
++package c2eo.examples
+
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+
++alias c2eo.ctypes.c_bool
++alias c2eo.ctypes.c_int32
+
+[args] > continueC
+
+  [number] > collatzProblem
+
+    c_int32 number > number1
+    c_bool FALSE > isContinue
+
+    if. > @
+      seq
+        while.
+          number1.greater 1
+          [x]
+            seq > @
+              if.
+                (^.number1.mod 2).eq 0
+                seq
+                  ^.number1.write (^.number1.mod 2)
+                  ^.isContinue.write TRUE
+                seq
+              if.
+                ^.isContinue
+                seq
+                ^.number1.write ((^.number1.mul 3).add 1)
+      number1
+      seq
+
+  [] > main
+
+    c_int32 > a
+    c_int32 > result
+
+    seq > @
+      a.write (^.args.get 0).as-int
+      result.write (^.collatzProblem a)
+      stdout (sprintf "collatzProblem(%d) = %d" a result)
+```
+
+## 17. dowhile
 
 - C
 
@@ -333,7 +838,7 @@ int main(int argc, char** argv) {
       ^.i.write (^.i.add 1)
 
   seq > main
-    a.write (args.get 0).toInt
+    a.write (args.get 0).as-int
     i.write 0
 
     cycle_body
@@ -343,7 +848,7 @@ int main(int argc, char** argv) {
         ^.cycle_body > @
 ```
 
-## 11. enum
+## 18. enum
 
 - C
 
@@ -370,7 +875,7 @@ int main(int argc, char** argv) {
 }
 ```
 
-- EO
+- EO ver. 1
 
 ```java
 +package c2eo.examples
@@ -388,7 +893,7 @@ int main(int argc, char** argv) {
 5 > sat
 6 > sun
 
-[args] > enumC1
+[args] > enum1C
 
   sun > currentDay
   c_int32 > someday
@@ -403,7 +908,32 @@ int main(int argc, char** argv) {
     stdout (sprintf "enum1 another day = %d\n" anotherDay)
 ```
 
-## 12. factorial
+- EO ver. 2
+
+```java
++package c2eo.examples
+
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+
++alias c2eo.ctypes.c_int32
+
+[args] > enum2C
+
+  6 > currentDay
+  c_int32 > someday
+  c_int32 > anotherDay
+
+  currentDay > getSomeDay
+
+  seq > main
+    someday.write 2
+    stdout (sprintf "enum2 someday = %d\n" someday)
+    anotherDay.write getSomeDay
+    stdout (sprintf "enum2 another day = %d\n" anotherDay)
+```
+
+## 19. factorial
 
 - C
 
@@ -457,13 +987,13 @@ int main(int argc, char** argv) {
 
   seq > main
     result.write 1
-    n.write (args.get 0).toInt
+    n.write (args.get 0).as-int
     stdout (sprintf "%d! = " n)
     factorial
     stdout (sprintf "%d\n" result)
 ```
 
-## 13. fibonacci
+## 20. fibonacci
 
 - C
 
@@ -526,13 +1056,13 @@ int main(int argc, char** argv) {
   seq > main
     result.write 1
     lastResult.write 0
-    n.write (args.get 0).toInt
+    n.write (args.get 0).as-int
     stdout (sprintf "fibonacci[%d] = " n)
     fibonacci
     stdout (sprintf "%d\n" result)
 ```
 
-## 14. for
+## 21. for
 
 - C
 
@@ -564,7 +1094,7 @@ int main(int argc, char** argv) {
   c_int32 > i
 
   seq > main
-    a.write (args.get 0).toInt
+    a.write (args.get 0).as-int
     i.write 0
     while.
       i.less a
@@ -574,7 +1104,7 @@ int main(int argc, char** argv) {
           ^.i.write (^.i.add 1)
 ```
 
-## 15. functionpointers
+## 22. functionpointers
 
 - C
 
@@ -628,7 +1158,7 @@ int main(int argc, char** argv) {
     g f b
 ```
 
-## 16. if
+## 23. if
 
 - C
 
@@ -692,7 +1222,7 @@ int main(int argc, char** argv) {
   c_int32 > a
 
   seq > main
-    a.write (args.get 0).toInt
+    a.write (args.get 0).as-int
 
     if.
       a.eq 5
@@ -729,7 +1259,7 @@ int main(int argc, char** argv) {
           stdout "if-else_if_ELSE work\n"
 ```
 
-## 17. pi
+## 24. pi
 
 - C
 
@@ -799,7 +1329,7 @@ int main(int argc, char** argv) {
       result.write (result.mul 4.0)
 
   seq > main
-    n.write (args.get 0).toInt
+    n.write (args.get 0).as-int
     i.write 0
     divider.write 1.0
     result.write 0.0
@@ -808,7 +1338,153 @@ int main(int argc, char** argv) {
     stdout (sprintf "%f\n" result)
 ```
 
-## 18. simplereturn
+## 25. pointers1
+
+- C
+
+```c
+// Работа с указателями
+// Формирование значений через указатели
+
+#include <stdio.h>
+int x = 5;
+int *p;
+
+int main() {
+    int y;
+    p = &x;
+    *p = 25;
+    p = &y;
+    *p = x;
+    printf("x = %d\ny = %d\n*p = %d\n", x, y, *p);
+    return 0;
+}
+```
+
+- EO
+
+```java
++package c2eo.examples
+
++alias org.eolang.txt.sprintf
++alias org.eolang.io.stdout
+
++alias c2eo.ctypes.c_int32
+
+[args] > pointers1C
+
+  c_int32 5 > x
+
+  [] > main
+
+    c_int32 > y
+
+    seq > @
+      ^.x.write 25
+      y.write (^.x)
+      stdout (sprintf "x = %d\ny = %d\n*p = %d\n" (^.x) y y)
+```
+
+## 26. pointers2
+
+- C
+
+```c
+// Работа с указателями
+// Формирование значений через void-указатели
+
+#include <stdio.h>
+int x = 5;
+void *p;
+
+int main() {
+    int y;
+    p = &x;
+    *(int*)p = 25;
+    p = &y;
+    *(int*)p = x;
+    printf("x = %d\ny = %d\n*p = %d\n", x, y, *(int*)p);
+    return 0;
+}
+
+```
+
+- EO
+
+```java
++package c2eo.examples
+
++alias org.eolang.txt.sprintf
++alias org.eolang.io.stdout
+
++alias c2eo.ctypes.c_int32
+
+[args] > pointers2C
+
+  c_int32 5 > x
+
+  [] > main
+
+    c_int32 > y
+
+    seq > @
+      ^.x.write 25
+      y.write (^.x)
+      stdout (sprintf "x = %d\ny = %d\n*p = %d\n" (^.x) y y)
+```
+
+## 27. pointers3
+
+- C
+
+```c
+// Работа с указателями
+// Формирование значений через void-указатели
+
+#include <stdio.h>
+int x = 5;
+int *p;
+int **pp;
+
+int main() {
+    int y;
+    p = &x;
+    *p = 25;
+    pp = &p;
+    p = &y;
+    y = x + 10;
+    int ***ppp = &pp;
+    printf("x = %d\ny = %d\n*p = %d\n**pp = %d\n***ppp = %d\n",
+           x, y, *p, **pp, ***ppp);
+    return 0;
+}
+```
+
+- EO
+
+```java
++package c2eo.examples
+
++alias org.eolang.txt.sprintf
++alias org.eolang.io.stdout
+
++alias c2eo.ctypes.c_int32
+
+[args] > pointers3C
+
+  c_int32 5 > x
+
+  [] > main
+
+    c_int32 > y
+
+    seq > @
+      ^.x.write 25
+      y.write (^.x.add 10)
+      stdout (sprintf "x = %d\ny = %d\n*p = %d\n**pp = %d\n***ppp = %d\n" (^.x) y y y y)
+```
+
+## 28. simplereturn
 
 - C
 
@@ -848,19 +1524,19 @@ int main(int argc, char** argv) {
       seq
         c.write (a.add b)
       c
-      error "Unexpected behavior"
+      seq
 
   [] > main
     c_int32 > a
     c_int32 > result
 
     seq > @
-      a.write (^.args.get 0).toInt
+      a.write (^.args.get 0).as-int
       result.write (^.f a a)
       stdout (sprintf "simpleReturn[%d] = %d \n" a result)
 ```
 
-## 19. struct
+## 29. struct
 
 - C
 
@@ -901,7 +1577,7 @@ int main(int argc, char** argv) {
     stdout (sprintf "Book.title = %s \n" (b.title))
 ```
 
-## 20. switch
+## 30. switch
 
 - C
 
@@ -944,7 +1620,7 @@ int main(int argc, char** argv) {
   c_int32 > a
 
   seq > main
-    a.write (args.get 0).toInt
+    a.write (args.get 0).as-int
     stdout (sprintf "switch[%d] = " a)
     if.
       a.eq 0
@@ -962,7 +1638,7 @@ int main(int argc, char** argv) {
             stdout "default"
 ```
 
-## 21. typecasting
+## 31. typecasting
 
 - C
 
@@ -1012,7 +1688,7 @@ int main() {
 
 ```
 
-## 22. while
+## 32. while
 
 - C
 
@@ -1047,7 +1723,7 @@ int main(int argc, char** argv) {
   c_int32 > i
 
   seq > main
-    a.write (args.get 0).toInt
+    a.write (args.get 0).as-int
     i.write 0
     while.
       i.less a
@@ -1057,3 +1733,214 @@ int main(int argc, char** argv) {
           ^.i.write (^.i.add 1)
 ```
 
+## 33. nestedBlocks
+
+- C
+
+```c
+#include <stdio.h>
+
+static int a = 10;
+
+int main() {
+    int* pa = &a;
+    int a = 20;
+    printf("a = %d\n", a);
+    {
+        int a = 30;
+        printf("a = %d\n", a);
+        {
+            int a = 40;
+            printf("a = %d\n", a);
+            {
+                int a = 50;
+                printf("a = %d\n", a);
+            }
+        }
+    }
+
+    printf("a = %d\n", *pa);
+}
+```
+
+- EO
+
+```java
++package c2eo.examples
+
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+
++alias c2eo.ctypes.c_int32
+
+[args] > nestedBlocksC
+
+  [] > main
+
+    c_int32 20 > a
+
+    seq > @
+      stdout (sprintf "a = %d\n" a)
+      []
+        c_int32 30 > a
+        seq > @
+          stdout (sprintf "a = %d\n" a)
+          []
+            c_int32 40 > a
+            seq > @
+              stdout (sprintf "a = %d\n" a)
+              []
+                c_int32 50 > a
+                seq > @
+                  stdout (sprintf "a = %d\n" a)
+      stdout (sprintf "a = %d\n" a)
+```
+
+## 34. nestedBlocksStatic
+
+- C
+
+```c
+#include <stdio.h>
+
+static int a = 10;
+
+int foo() {
+    a += 1;
+    printf("a = %d\n", a);
+    static int* pa = &a;
+    static int a = 20;
+    a += 3;
+    printf("a = %d\n", a);
+    {
+        static int a = 30;
+        a += 7;
+        printf("a = %d\n", a);
+        {
+            static int a = 40;
+            a += 15;
+            printf("a = %d\n", a);
+            {
+                static int a = 50;
+                a += 31;
+                printf("a = %d\n", a);
+            }
+        }
+    }
+    printf("a = %d\n", *pa);
+}
+
+int main() {
+    foo();
+    foo();
+}
+```
+
+- EO
+
+```java
++package c2eo.examples
+
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+
++alias c2eo.ctypes.c_int32
+
+[args] > nestedBlocksStaticC
+
+  c_int32 10 > a
+
+  [] > foo
+    c_int32 20 > a
+    seq > @
+      ^.a.write (^.a.add 1)
+      stdout (sprintf "a = %d\n" (^.a))
+      a.write (a.add 3)
+      stdout (sprintf "a = %d\n" a)
+      foo_1
+      stdout (sprintf "a = %d\n" (^.a))
+
+    [] > foo_1
+      c_int32 30 > a
+      seq > @
+        a.write (a.add 7)
+        stdout (sprintf "a = %d\n" a)
+        foo_2
+
+      [] > foo_2
+        c_int32 40 > a
+        seq > @
+          a.write (a.add 15)
+          stdout (sprintf "a = %d\n" a)
+          foo_3
+
+        [] > foo_3
+          c_int32 50 > a
+          seq > @
+            a.write (a.add 31)
+            stdout (sprintf "a = %d\n" a)
+
+  [] > main
+    seq > @
+      ^.foo
+      ^.foo
+```
+
+## 35. nestedBlocksMain
+
+- C
+
+```c
+#include <stdio.h>
+
+static int a = 10;
+
+int main() {
+    static int* pa = &a;
+    static int a = 20;
+    printf("a = %d\n", a);
+    {
+        static int a = 30;
+        printf("a = %d\n", a);
+        {
+            static int a = 40;
+            printf("a = %d\n", a);
+            {
+                static int a = 50;
+                printf("a = %d\n", a);
+            }
+        }
+    }
+    printf("a = %d\n", *pa);
+}
+```
+
+- EO
+
+```java
++package c2eo.examples
+
++alias org.eolang.io.stdout
++alias org.eolang.txt.sprintf
+
++alias c2eo.ctypes.c_int32
+
+[args] > nestedBlocksMainC
+
+  c_int32 10 > a
+
+  [] > main
+
+    c_int32 20 > a
+    c_int32 30 > a_1
+    c_int32 40 > a_1_1
+    c_int32 50 > a_1_1_1
+
+    seq > @
+      stdout (sprintf "a = %d\n" a)
+      stdout (sprintf "a = %d\n" a_1)
+      stdout (sprintf "a = %d\n" a_1_1)
+      stdout (sprintf "a = %d\n" a_1_1_1)
+      stdout (sprintf "a = %d\n" (^.a))
+
+```
