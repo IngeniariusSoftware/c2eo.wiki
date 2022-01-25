@@ -413,3 +413,67 @@ int main() {
 
   main arg > @
 ```
+
+### 2.6
+- C
+
+```c
+#include <stdio.h>
+
+typedef long long i64;
+i64 a[100];
+i64 *ptr1, *ptr5;
+
+int main() {
+  a[0] = 300;
+  a[1] = 200;
+  a[5] = 500;
+
+
+  ptr1 = &a[1];
+  ptr5 = a + 5;
+
+  *ptr1 += 1000;
+
+  printf("a[1] = %lld\n", *ptr1);
+  printf("a[5] = %lld\n", *ptr5);
+
+  return 0;
+}
+
+```
+
+- EO
+
+```java
+[arg...] > global
+
+  stack > allocator
+
+  ram 2048 allocator > g-mem
+
+  array (c_int64) (ptr g-mem 0) 100 > a
+
+  c_ptr (c_int64) (ptr g-mem 808) > ptr1
+  
+  c_ptr (c_int64) (ptr g-mem 824) > ptr5
+
+  [arg] > main
+
+    seq > @
+      write (get a 0) 300
+      write (get a 1) 200
+      write (get a 2) 500
+
+      write ptr1 (addr (get a 1))
+      write ptr5 (add a 5)
+
+      write (inder ptr1) (add (inder ptr1) 1000)
+
+      printf "a[1] = %d\n" (inder ptr1)
+      printf "a[5] = %d\n" (inder ptr5)
+
+      TRUE
+
+  main arg > @
+```
