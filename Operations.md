@@ -1,5 +1,5 @@
 C|c_int(16,32,64,u16,u32)|c_float64
-:-:|:-:|:-:
+-|-|-
 +|.add|.add
 -|.sub|.sub
 *|.mul|.mul
@@ -18,9 +18,9 @@ C|c_int(16,32,64,u16,u32)|c_float64
 overflow|✅|✅
 abs()|.abs|.abs
 pow()|.pow|.pow
-&|❌
-\||❌
-^|❌
-~|❌
-<<|❌
-\>>|❌
+&|bit-left
+\||bit-or|
+^|bit-xor
+~|bit-not
+<<|shift-right
+\>>|shift-left
