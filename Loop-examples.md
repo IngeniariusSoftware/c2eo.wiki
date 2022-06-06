@@ -5,14 +5,12 @@ goto
   [while-loop-label]
     while-loop-label.backward > continue
     while-loop-label.forward TRUE > break
-    seq > @
-      if
-        condition
-        seq > @
-          body
-          continue
-          TRUE
-      TRUE
+    if > @
+      condition
+      seq > @
+        body
+        continue
+        TRUE
 
 
 // do-while(condition)
