@@ -7,7 +7,7 @@ goto
     while-loop-label.forward TRUE > break
     if > @
       condition
-      seq > @
+      seq
         body
         continue
         TRUE
@@ -22,11 +22,11 @@ goto
       goto
         [do-while-loop-label-2]
           do-while-loop-label-2.forward TRUE > continue
-          seq > @
-            body
+          body > @
       if
         condition
         do-while-loop-label-1.backward
+      TRUE
 
 
 // for(init;condition;loop-expression)
@@ -41,9 +41,7 @@ goto
         goto
           [for-loop-label-2]
             for-loop-label-2.forward TRUE > continue
-            seq > @
-              body
-              TRUE
+            body > @
         loop-expression
         for-loop-label-1.backward
         TRUE
